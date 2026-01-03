@@ -1,18 +1,25 @@
 import { View, Text } from 'react-native'
 import React from 'react'
 import { NavigationContainer } from "@react-navigation/native";
-import { createDrawerNavigator } from "@react-navigation/drawer";
-import BottomTab from "./Screen/BottomTab";
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+import DrawerNavigator from "./Screen/DrawerNavigator";
+import Reels from "./Screen//Reels"
+import Messages from "./Screen//Messages"
+import Profile from "./Screen//Profile"
 
-const Drawer = createDrawerNavigator()
+
+const BottomTabNav = createBottomTabNavigator()
 
 const App = () => {
   return (
     <NavigationContainer>
-      <Drawer.Navigator>
-        <Drawer.Screen name='Home' component={BottomTab}></Drawer.Screen>
-        <Drawer.Screen name='Settings' component={BottomTab}></Drawer.Screen>
-      </Drawer.Navigator>
+      <BottomTabNav.Navigator>
+        <BottomTabNav.Screen name="Home" component={DrawerNavigator} options={{ headerShown: false }}></BottomTabNav.Screen>
+        <BottomTabNav.Screen name="Reels" component={Reels}></BottomTabNav.Screen>
+        <BottomTabNav.Screen name="Messages" component={Messages}></BottomTabNav.Screen>
+        <BottomTabNav.Screen name="Profile" component={Profile}></BottomTabNav.Screen>
+      </BottomTabNav.Navigator>
+
     </NavigationContainer>
   )
 }
